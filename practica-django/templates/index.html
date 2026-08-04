@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio</title>
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    <!-- Fuente -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header>
+
+        <nav>
+
+            <h2>{{nombre}}</h2>
+
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Sobre mí</a></li>
+                <li><a href="#">Clientes</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+
+            <div class="presentacion">
+
+                <img src="{% static 'images/Yo.svg' %}" alt="Foto de Nicolas" class="avatar">
+
+                <span>👋 Hola, soy Nicolás Rodríguez</span>
+
+            </div>
+
+            <h1>
+                Desarrollo sitios web modernos
+                <br>
+                con herramientas No-Code
+            </h1>
+
+            <p class="descripcion">
+                Hago parte de una sociedad dedicada al desarrollo de páginas web,
+                donde me desempeño como <strong>No-Code Developer</strong>,
+                creando sitios modernos, funcionales y optimizados para diferentes clientes.
+            </p>
+
+            <div class="botones">
+
+                <a href="#" class="btn blanco">
+                    Contactarme
+                </a>
+
+                <a href="#" class="btn negro">
+                    Ver proyectos
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <aside>
+
+        <section class="cards">
+
+            <article class="card">
+
+                <h2>Sobre mí</h2>
+
+                <ul>
+
+                    <li>No-Code Developer especializado en páginas web.</li>
+
+                    <li>Estudiante de Ingeniería de Sistemas.</li>
+
+                    <li>Me apasiona crear experiencias digitales modernas.</li>
+
+                    <li>Siempre estoy aprendiendo nuevas tecnologías.</li>
+
+                </ul>
+
+            </article>
+
+
+            <article class="card">
+
+                <h2>Algunos de mis clientes</h2>
+
+                <ul>
+                    {% for cliente in clientes %}
+                        <li> {{ cliente }}</li>
+                    {% endfor %}
+
+
+                </ul>
+
+            </article>
+
+        </section>
+
+    </aside>
+
+
+    <footer>
+
+        <p>
+            © 2026 Nicolás Rodríguez A
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
